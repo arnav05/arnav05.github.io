@@ -8281,6 +8281,62 @@ a:hover {
     border-radius: 1.2rem 0 0 1.2rem;
 }
 
+.spotlight.style1.sports-showcase .content {
+    width: 52%;
+}
+
+.spotlight.style1.sports-showcase .sports-gallery {
+    align-self: center;
+    display: grid;
+    flex: 0 0 48%;
+    gap: 0.9rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1.2rem;
+}
+
+.spotlight.style1.sports-showcase .sports-photo {
+    aspect-ratio: 3 / 4;
+    background: #f3f6f7;
+    border: 1px solid rgba(20, 42, 59, 0.08);
+    border-radius: 0.9rem;
+    box-shadow: 0 0.6rem 1.6rem rgba(20, 42, 59, 0.08);
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.spotlight.style1.sports-showcase .sports-photo img {
+    inset: 0;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    position: absolute;
+    transition: transform 450ms ease;
+    width: 100%;
+}
+
+.spotlight.style1.sports-showcase .sports-photo:hover img {
+    transform: scale(1.035);
+}
+
+.spotlight.style1.sports-showcase .sports-photo figcaption {
+    background: linear-gradient(transparent, rgba(16, 38, 56, 0.82));
+    bottom: 0;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 650;
+    left: 0;
+    letter-spacing: 0.04em;
+    padding: 2rem 0.85rem 0.75rem;
+    position: absolute;
+    right: 0;
+}
+
+.spotlight.style1.sports-showcase .sports-photo--squash img {
+    object-position: right center;
+}
+
 .spotlight.style1.text-panel {
     display: block;
     padding: clamp(1.75rem, 4.5vw, 4rem);
@@ -8360,6 +8416,20 @@ a:hover {
         flex-direction: column-reverse;
         width: calc(100% - 1.5rem);
     }
+
+    .spotlight.style1.sports-showcase {
+        flex-direction: column;
+    }
+
+    .spotlight.style1.sports-showcase .content {
+        width: 100%;
+    }
+
+    .spotlight.style1.sports-showcase .sports-gallery {
+        align-self: stretch;
+        flex: 0 0 auto;
+        padding: 0 1.4rem 1.6rem;
+    }
     .spotlight.style1 .content {
         padding: 1.6rem 1.4rem;
         width: 100%;
@@ -8387,6 +8457,14 @@ a:hover {
     }
     .gallery-section .gallery.style2 article {
         width: 78vw;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .spotlight.style1.sports-showcase .sports-gallery {
+        gap: 0.6rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 }
 
