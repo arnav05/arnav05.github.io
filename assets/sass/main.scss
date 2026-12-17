@@ -263,26 +263,61 @@ a {
     border: 1px solid rgba(20, 42, 59, 0.06);
     border-radius: 1.25rem;
     box-shadow: 0 1rem 2.8rem rgba(20, 42, 59, 0.07);
+    flex-direction: row;
+    justify-content: flex-start;
     margin: clamp(1.25rem, 3vw, 2.5rem) auto;
     max-width: 76rem;
+    overflow: hidden;
     width: calc(100% - 3rem);
+    &.orient-left {
+        flex-direction: row;
+    }
+    &.orient-right {
+        flex-direction: row-reverse;
+    }
+    &.content-align-left {
+        text-align: left !important;
+    }
     .content {
         align-self: center;
+        flex: 1 1 auto;
+        margin: 0;
         max-width: none;
+        min-width: 0;
+        order: 0;
         padding: clamp(1.75rem, 4.5vw, 4rem);
         width: 60%;
-        margin: 0;
+    }
+    .image,
+    .education-gallery,
+    .sports-gallery {
+        order: 0;
     }
     .image {
+        align-self: stretch;
+        background: #edf2f4;
         border-radius: 0 1.2rem 1.2rem 0;
         flex: 0 0 40%;
         min-height: 22rem;
         min-width: 0;
         overflow: hidden;
         position: relative;
+        width: 40%;
         img {
+            display: block;
+            height: 100% !important;
+            inset: 0 !important;
+            left: 0 !important;
+            object-fit: cover !important;
+            object-position: center center;
+            position: absolute !important;
+            top: 0 !important;
             transition: transform 450ms ease;
+            width: 100% !important;
         }
+    }
+    &.orient-right .image {
+        border-radius: 1.2rem 0 0 1.2rem;
     }
     &:hover .image img {
         transform: scale(1.025);
@@ -309,19 +344,57 @@ a {
     }
 }
 
-.spotlight.style1.orient-left .image {
-    border-radius: 0 1.2rem 1.2rem 0;
+#first .image img,
+.spotlight.style1.about-intro .image img {
+    object-position: center 18%;
 }
 
-.spotlight.style1.orient-right .image {
-    border-radius: 1.2rem 0 0 1.2rem;
+.spotlight.style1.about-intro {
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    .profile-kicker {
+        color: #087e78;
+        font-size: 0.76rem;
+        font-weight: 650;
+        letter-spacing: 0.09em;
+        line-height: 1.6;
+        margin: 0 0 0.85rem;
+        text-transform: uppercase;
+    }
+    h1 {
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+        letter-spacing: -0.05em;
+        margin: 0 0 0.85rem;
+    }
+    h2 {
+        font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+        margin-bottom: 1rem;
+    }
+}
+
+.spotlight.style1 .image img[src*="Acerta"] {
+    object-position: center 14%;
+}
+
+.spotlight.style1 .image img[src*="freetime"] {
+    object-position: center 18%;
+}
+
+.spotlight.style1 .image img[src*="Volunteering"] {
+    object-position: center 16%;
+}
+
+.spotlight.style1 .image img[src*="guitar"] {
+    object-position: center 14%;
+}
+
+.spotlight.style1 .image img[src*="hiking"] {
+    object-position: center 24%;
 }
 
 .spotlight.style1.sports-showcase {
     .content {
         width: 52%;
     }
-
     .sports-gallery {
         align-self: center;
         display: grid;
@@ -329,33 +402,30 @@ a {
         gap: 0.9rem;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 1.2rem;
+        width: auto;
     }
-
     .sports-photo {
         aspect-ratio: 3 / 4;
-        background: #f3f6f7;
+        background: #edf2f4;
         border: 1px solid rgba(20, 42, 59, 0.08);
         border-radius: 0.9rem;
         box-shadow: 0 0.6rem 1.6rem rgba(20, 42, 59, 0.08);
         margin: 0;
         overflow: hidden;
         position: relative;
-
         img {
             inset: 0;
             display: block;
             height: 100%;
             object-fit: cover;
-            object-position: center;
+            object-position: center 40%;
             position: absolute;
             transition: transform 450ms ease;
             width: 100%;
         }
-
         &:hover img {
             transform: scale(1.035);
         }
-
         figcaption {
             background: linear-gradient(transparent, rgba(16, 38, 56, 0.82));
             bottom: 0;
@@ -369,9 +439,8 @@ a {
             right: 0;
         }
     }
-
     .sports-photo--squash img {
-        object-position: right center;
+        object-position: 70% center;
     }
 }
 
@@ -440,34 +509,40 @@ a {
 
 @media screen and (max-width: 760px) {
     .spotlight.style1,
-    .spotlight.style1.orient-right {
+    .spotlight.style1.orient-left,
+    .spotlight.style1.orient-right,
+    .spotlight.style1.education-showcase,
+    .spotlight.style1.sports-showcase {
         flex-direction: column-reverse;
         width: calc(100% - 1.5rem);
         .content {
-            padding: 1.6rem 1.4rem;
+            align-self: stretch;
+            padding: 1.35rem 1.2rem 1.6rem;
             width: 100%;
         }
         .image,
         &.orient-left .image,
         &.orient-right .image {
+            align-self: stretch;
+            aspect-ratio: 4 / 3;
             border-radius: 1.2rem 1.2rem 0 0;
             flex: 0 0 auto;
-            min-height: 15rem;
+            height: auto;
+            min-height: 0;
             width: 100%;
         }
     }
-
     .spotlight.style1.sports-showcase {
-        flex-direction: column;
-
-        .content {
-            width: 100%;
-        }
-
         .sports-gallery {
             align-self: stretch;
             flex: 0 0 auto;
-            padding: 0 1.4rem 1.6rem;
+            gap: 0.6rem;
+            padding: 0.85rem 0.85rem 0;
+            width: 100%;
+        }
+        .sports-photo {
+            aspect-ratio: 3 / 4;
+            height: auto;
         }
     }
     .spotlight.style1.text-panel {
@@ -489,10 +564,10 @@ a {
 }
 
 @media screen and (max-width: 420px) {
-    .spotlight.style1.sports-showcase .sports-gallery {
-        gap: 0.6rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+    .spotlight.style1.sports-showcase .sports-gallery,
+    .spotlight.style1.education-showcase .education-gallery {
+        gap: 0.5rem;
+        padding: 0.7rem 0.7rem 0;
     }
 }
 
@@ -502,5 +577,91 @@ a {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+.spotlight.style1.education-showcase {
+    .content {
+        width: 52%;
+    }
+    .education-gallery {
+        align-self: center;
+        display: grid;
+        flex: 0 0 48%;
+        gap: 0.9rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 1.2rem;
+        width: auto;
+    }
+    .education-photo {
+        aspect-ratio: 3 / 4;
+        background: #edf2f4;
+        border: 1px solid rgba(20, 42, 59, 0.08);
+        border-radius: 0.9rem;
+        box-shadow: 0 0.6rem 1.6rem rgba(20, 42, 59, 0.08);
+        margin: 0;
+        overflow: hidden;
+        position: relative;
+        img {
+            display: block;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            position: absolute;
+            inset: 0;
+            transition: transform 450ms ease;
+            width: 100%;
+        }
+        img[src*="education_rotman"] {
+            object-position: center 78%;
+        }
+        img[src*="education_waterloo"] {
+            object-position: center 18%;
+        }
+        &:hover img {
+            transform: scale(1.035);
+        }
+        figcaption {
+            background: linear-gradient(transparent, rgba(16, 38, 56, 0.82));
+            bottom: 0;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 650;
+            left: 0;
+            letter-spacing: 0.04em;
+            padding: 2rem 0.85rem 0.75rem;
+            position: absolute;
+            right: 0;
+        }
+    }
+    .education-institution {
+        font-size: 1.08rem;
+        line-height: 1.35;
+        margin: 1.25rem 0 0.15rem;
+        a {
+            border-bottom: 0;
+            color: inherit;
+        }
+    }
+    .education-subheading {
+        font-size: 0.92rem;
+        line-height: 1.4;
+        margin: 0 0 0.8rem;
+    }
+}
+
+@media screen and (max-width: 760px) {
+    .spotlight.style1.education-showcase {
+        .education-gallery {
+            align-self: stretch;
+            flex: 0 0 auto;
+            gap: 0.6rem;
+            padding: 0.85rem 0.85rem 0;
+            width: 100%;
+        }
+        .education-photo {
+            aspect-ratio: 3 / 4;
+            height: auto;
+        }
     }
 }

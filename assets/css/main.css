@@ -8219,30 +8219,199 @@ a:hover {
     border: 1px solid rgba(20, 42, 59, 0.06);
     border-radius: 1.25rem;
     box-shadow: 0 1rem 2.8rem rgba(20, 42, 59, 0.07);
+    flex-direction: row;
+    justify-content: flex-start;
     margin: clamp(1.25rem, 3vw, 2.5rem) auto;
     max-width: 76rem;
+    overflow: hidden;
     width: calc(100% - 3rem);
+}
+
+/* Image on the right */
+.spotlight.style1.orient-left {
+    flex-direction: row;
+}
+
+/* Image on the left */
+.spotlight.style1.orient-right {
+    flex-direction: row-reverse;
+}
+
+.spotlight.style1.content-align-left {
+    text-align: left !important;
 }
 
 .spotlight.style1 .content {
     align-self: center;
+    flex: 1 1 auto;
+    margin: 0;
     max-width: none;
+    min-width: 0;
+    order: 0;
     padding: clamp(1.75rem, 4.5vw, 4rem);
     width: 60%;
-    margin: 0;
+}
+
+.spotlight.style1 .image,
+.spotlight.style1 .education-gallery,
+.spotlight.style1 .sports-gallery {
+    order: 0;
 }
 
 .spotlight.style1 .image {
+    align-self: stretch;
+    background: #edf2f4;
     border-radius: 0 1.2rem 1.2rem 0;
     flex: 0 0 40%;
     min-height: 22rem;
     min-width: 0;
     overflow: hidden;
     position: relative;
+    width: 40%;
+}
+
+.spotlight.style1.orient-right .image {
+    border-radius: 1.2rem 0 0 1.2rem;
 }
 
 .spotlight.style1 .image img {
+    display: block;
+    height: 100% !important;
+    inset: 0 !important;
+    left: 0 !important;
+    object-fit: cover !important;
+    object-position: center center;
+    position: absolute !important;
+    top: 0 !important;
     transition: transform 450ms ease;
+    width: 100% !important;
+}
+
+#first .image img {
+    object-position: 36% 22%;
+}
+
+.spotlight.style1.education-path,
+.spotlight.style1.sports-path {
+    display: block;
+    padding: clamp(1.75rem, 4.5vw, 3.5rem);
+}
+
+.spotlight.style1.education-path .education-path-inner,
+.spotlight.style1.sports-path .sports-path-inner {
+    max-width: none;
+    width: 100%;
+}
+
+.spotlight.style1.education-path h2,
+.spotlight.style1.sports-path h2 {
+    margin-bottom: 1.75rem;
+}
+
+.spotlight.style1.education-path .education-row,
+.spotlight.style1.sports-path .sports-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.2rem, 3vw, 2.5rem);
+    align-items: center;
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.spotlight.style1.education-path .education-row:last-child,
+.spotlight.style1.sports-path .sports-row:last-child {
+    margin-bottom: 0;
+}
+
+.spotlight.style1.education-path .education-row--photo-right,
+.spotlight.style1.sports-path .sports-row--photo-right {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.spotlight.style1.education-path .education-row--photo-right .education-row-photo,
+.spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo {
+    order: 2;
+}
+
+.spotlight.style1.education-path .education-row--photo-right .education-row-text,
+.spotlight.style1.sports-path .sports-row--photo-right .sports-row-text {
+    order: 1;
+}
+
+.spotlight.style1.education-path .education-row-photo,
+.spotlight.style1.sports-path .sports-row-photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    aspect-ratio: 4 / 5;
+    background: #edf2f4;
+    border: 1px solid rgba(20, 42, 59, 0.08);
+    box-shadow: 0 0.6rem 1.6rem rgba(20, 42, 59, 0.08);
+}
+
+.spotlight.style1.education-path .education-row-photo img,
+.spotlight.style1.sports-path .sports-row-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.spotlight.style1.education-path .education-row--photo-left .education-row-photo img {
+    object-position: center 70%;
+}
+
+.spotlight.style1.education-path .education-row--photo-right .education-row-photo img {
+    object-position: 42% 22%;
+}
+
+.spotlight.style1.sports-path .sports-row--photo-left .sports-row-photo img {
+    object-position: 72% 42%;
+}
+
+.spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo img {
+    object-position: center 62%;
+}
+
+.spotlight.style1.education-path .education-institution,
+.spotlight.style1.sports-path .sports-title {
+    font-size: 1.08rem;
+    line-height: 1.35;
+    margin: 0 0 0.15rem;
+}
+
+.spotlight.style1.education-path .education-institution a {
+    border-bottom: 0;
+    color: inherit;
+}
+
+.spotlight.style1.education-path .education-subheading {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    margin: 0 0 0.8rem;
+}
+
+.spotlight.style1.sports-path .sports-title {
+    margin-bottom: 0.8rem;
+}
+
+.spotlight.style1 .image img[src*="Acerta"] {
+    object-position: center 6%;
+}
+
+.spotlight.style1 .image img[src*="freetime"] {
+    object-position: center 46%;
+}
+
+.spotlight.style1 .image img[src*="Volunteering"] {
+    object-position: 46% 42%;
+}
+
+.spotlight.style1 .image img[src*="guitar"] {
+    object-position: 48% 36%;
+}
+
+.spotlight.style1 .image img[src*="hiking"] {
+    object-position: center 40%;
 }
 
 .spotlight.style1:hover .image img {
@@ -8273,30 +8442,25 @@ a:hover {
     white-space: nowrap;
 }
 
-.spotlight.style1.orient-left .image {
-    border-radius: 0 1.2rem 1.2rem 0;
-}
-
-.spotlight.style1.orient-right .image {
-    border-radius: 1.2rem 0 0 1.2rem;
-}
-
-.spotlight.style1.sports-showcase .content {
+.spotlight.style1.sports-showcase .content,
+.spotlight.style1.education-showcase .content {
     width: 52%;
 }
 
-.spotlight.style1.sports-showcase .sports-gallery {
+.spotlight.style1.sports-showcase .sports-gallery,
+.spotlight.style1.education-showcase .education-gallery {
     align-self: center;
     display: grid;
     flex: 0 0 48%;
     gap: 0.9rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 1.2rem;
+    width: auto;
 }
 
 .spotlight.style1.sports-showcase .sports-photo {
     aspect-ratio: 3 / 4;
-    background: #f3f6f7;
+    background: #edf2f4;
     border: 1px solid rgba(20, 42, 59, 0.08);
     border-radius: 0.9rem;
     box-shadow: 0 0.6rem 1.6rem rgba(20, 42, 59, 0.08);
@@ -8310,7 +8474,7 @@ a:hover {
     display: block;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 62%;
     position: absolute;
     transition: transform 450ms ease;
     width: 100%;
@@ -8334,7 +8498,71 @@ a:hover {
 }
 
 .spotlight.style1.sports-showcase .sports-photo--squash img {
-    object-position: right center;
+    object-position: 72% 42%;
+}
+
+.spotlight.style1.education-showcase .education-photo {
+    aspect-ratio: 3 / 4;
+    background: #edf2f4;
+    border: 1px solid rgba(20, 42, 59, 0.08);
+    border-radius: 0.9rem;
+    box-shadow: 0 0.6rem 1.6rem rgba(20, 42, 59, 0.08);
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.spotlight.style1.education-showcase .education-photo img {
+    display: block;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    object-position: center center;
+    position: absolute;
+    transition: transform 450ms ease;
+    width: 100%;
+}
+
+.spotlight.style1.education-showcase .education-photo img[src*="education_rotman"] {
+    object-position: center 78%;
+}
+
+.spotlight.style1.education-showcase .education-photo img[src*="education_waterloo"] {
+    object-position: center 18%;
+}
+
+.spotlight.style1.education-showcase .education-photo:hover img {
+    transform: scale(1.035);
+}
+
+.spotlight.style1.education-showcase .education-photo figcaption {
+    background: linear-gradient(transparent, rgba(16, 38, 56, 0.82));
+    bottom: 0;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 650;
+    left: 0;
+    letter-spacing: 0.04em;
+    padding: 2rem 0.85rem 0.75rem;
+    position: absolute;
+    right: 0;
+}
+
+.spotlight.style1.education-showcase .education-institution {
+    font-size: 1.08rem;
+    line-height: 1.35;
+    margin: 1.25rem 0 0.15rem;
+}
+
+.spotlight.style1.education-showcase .education-institution a {
+    border-bottom: 0;
+    color: inherit;
+}
+
+.spotlight.style1.education-showcase .education-subheading {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    margin: 0 0 0.8rem;
 }
 
 .spotlight.style1.text-panel {
@@ -8410,38 +8638,140 @@ a:hover {
     color: #7fe0d1;
 }
 
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 980px) {
     .spotlight.style1,
-    .spotlight.style1.orient-right {
+    .spotlight.style1.orient-left,
+    .spotlight.style1.orient-right,
+    .spotlight.style1.education-showcase,
+    .spotlight.style1.sports-showcase {
         flex-direction: column-reverse;
         width: calc(100% - 1.5rem);
     }
 
-    .spotlight.style1.sports-showcase {
-        flex-direction: column;
+    .spotlight.style1.education-path,
+    .spotlight.style1.sports-path {
+        width: calc(100% - 1.5rem);
+        padding: 1.35rem 0 1.6rem;
     }
 
-    .spotlight.style1.sports-showcase .content {
+    .spotlight.style1.education-path h2,
+    .spotlight.style1.education-path .education-row-text,
+    .spotlight.style1.sports-path h2,
+    .spotlight.style1.sports-path .sports-row-text {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    .spotlight.style1.education-path .education-row,
+    .spotlight.style1.education-path .education-row--photo-right,
+    .spotlight.style1.sports-path .sports-row,
+    .spotlight.style1.sports-path .sports-row--photo-right {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .spotlight.style1.education-path .education-row--photo-right .education-row-photo,
+    .spotlight.style1.education-path .education-row--photo-right .education-row-text,
+    .spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo,
+    .spotlight.style1.sports-path .sports-row--photo-right .sports-row-text {
+        order: initial;
+    }
+
+    .spotlight.style1.education-path .education-row-photo,
+    .spotlight.style1.sports-path .sports-row-photo {
+        aspect-ratio: 4 / 3;
+        max-height: none;
         width: 100%;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
     }
 
-    .spotlight.style1.sports-showcase .sports-gallery {
+    .spotlight.style1.education-path .education-row--photo-left .education-row-photo img {
+        object-position: center 58%;
+    }
+
+    .spotlight.style1.education-path .education-row--photo-right .education-row-photo img {
+        object-position: 42% 22%;
+    }
+
+    .spotlight.style1.sports-path .sports-row--photo-left .sports-row-photo img {
+        object-position: 78% 40%;
+    }
+
+    .spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo img {
+        object-position: center 62%;
+    }
+
+    .spotlight.style1.education-path .education-row-text,
+    .spotlight.style1.sports-path .sports-row-text {
+        padding-top: 1.1rem;
+    }
+
+    .spotlight.style1 .content,
+    .spotlight.style1.sports-showcase .content,
+    .spotlight.style1.education-showcase .content {
         align-self: stretch;
-        flex: 0 0 auto;
-        padding: 0 1.4rem 1.6rem;
-    }
-    .spotlight.style1 .content {
-        padding: 1.6rem 1.4rem;
+        padding: 1.35rem 1.2rem 1.6rem;
         width: 100%;
     }
+
     .spotlight.style1 .image,
     .spotlight.style1.orient-left .image,
     .spotlight.style1.orient-right .image {
+        align-self: stretch;
+        aspect-ratio: 4 / 3;
         border-radius: 1.2rem 1.2rem 0 0;
         flex: 0 0 auto;
-        min-height: 15rem;
+        height: auto;
+        min-height: 0;
         width: 100%;
     }
+
+    #first .image img {
+        object-position: 40% 20%;
+    }
+
+    .spotlight.style1 .image img[src*="Acerta"] {
+        object-position: center 8%;
+    }
+
+    .spotlight.style1 .image img[src*="freetime"] {
+        object-position: center 42%;
+    }
+
+    .spotlight.style1 .image img[src*="Volunteering"] {
+        object-position: 48% 40%;
+    }
+
+    .spotlight.style1 .image img[src*="guitar"] {
+        object-position: 46% 32%;
+    }
+
+    .spotlight.style1 .image img[src*="hiking"] {
+        object-position: center 38%;
+    }
+
+    .spotlight.style1.sports-showcase .sports-gallery,
+    .spotlight.style1.education-showcase .education-gallery {
+        align-self: stretch;
+        flex: 0 0 auto;
+        gap: 0.6rem;
+        padding: 0.85rem 0.85rem 0;
+        width: 100%;
+    }
+
+    .spotlight.style1.sports-showcase .sports-photo,
+    .spotlight.style1.education-showcase .education-photo {
+        aspect-ratio: 3 / 4;
+        height: auto;
+    }
+
+    .spotlight.style1.sports-showcase .sports-photo--squash img {
+        object-position: 78% 40%;
+    }
+
     .spotlight.style1.text-panel {
         padding: 1.6rem 1.4rem;
     }
@@ -8461,10 +8791,10 @@ a:hover {
 }
 
 @media screen and (max-width: 420px) {
-    .spotlight.style1.sports-showcase .sports-gallery {
-        gap: 0.6rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+    .spotlight.style1.sports-showcase .sports-gallery,
+    .spotlight.style1.education-showcase .education-gallery {
+        gap: 0.5rem;
+        padding: 0.7rem 0.7rem 0;
     }
 }
 
