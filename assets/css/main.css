@@ -8342,7 +8342,7 @@ a:hover {
     margin: 0;
     overflow: hidden;
     border-radius: 0.9rem;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: auto;
     background: #edf2f4;
     border: 1px solid rgba(20, 42, 59, 0.08);
     box-shadow: 0 0.6rem 1.6rem rgba(20, 42, 59, 0.08);
@@ -8351,25 +8351,10 @@ a:hover {
 .spotlight.style1.education-path .education-row-photo img,
 .spotlight.style1.sports-path .sports-row-photo img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
+    object-position: center center;
     display: block;
-}
-
-.spotlight.style1.education-path .education-row--photo-left .education-row-photo img {
-    object-position: center 70%;
-}
-
-.spotlight.style1.education-path .education-row--photo-right .education-row-photo img {
-    object-position: 42% 22%;
-}
-
-.spotlight.style1.sports-path .sports-row--photo-left .sports-row-photo img {
-    object-position: 72% 42%;
-}
-
-.spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo img {
-    object-position: center 62%;
 }
 
 .spotlight.style1.education-path .education-institution,
@@ -8680,7 +8665,8 @@ a:hover {
 
     .spotlight.style1.education-path .education-row-photo,
     .spotlight.style1.sports-path .sports-row-photo {
-        aspect-ratio: 4 / 3;
+        aspect-ratio: auto;
+        height: auto;
         max-height: none;
         width: 100%;
         border-radius: 0;
@@ -8688,20 +8674,12 @@ a:hover {
         box-shadow: none;
     }
 
-    .spotlight.style1.education-path .education-row--photo-left .education-row-photo img {
-        object-position: center 58%;
-    }
-
-    .spotlight.style1.education-path .education-row--photo-right .education-row-photo img {
-        object-position: 42% 22%;
-    }
-
-    .spotlight.style1.sports-path .sports-row--photo-left .sports-row-photo img {
-        object-position: 78% 40%;
-    }
-
-    .spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo img {
-        object-position: center 62%;
+    .spotlight.style1.education-path .education-row-photo img,
+    .spotlight.style1.sports-path .sports-row-photo img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        object-position: center center;
     }
 
     .spotlight.style1.education-path .education-row-text,
