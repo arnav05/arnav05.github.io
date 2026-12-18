@@ -8464,6 +8464,11 @@ a:hover {
     margin-bottom: 1.2rem;
 }
 
+/* Match Education → institution spacing (h2 margin + row gap) on laptop */
+#first .content > h2 {
+    margin-bottom: calc(1.2rem + clamp(1.2rem, 3vw, 2.5rem));
+}
+
 .spotlight.style1 p,
 .spotlight.style1 li {
     color: #4b5c68;
