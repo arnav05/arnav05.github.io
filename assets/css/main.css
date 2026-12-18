@@ -8288,28 +8288,32 @@ a:hover {
 }
 
 #first .image img {
-    object-position: 36% 22%;
+    object-position: center 42%;
 }
 
 .spotlight.style1.education-path,
-.spotlight.style1.sports-path {
+.spotlight.style1.sports-path,
+.spotlight.style1.freetime-path {
     display: block;
     padding: clamp(1.75rem, 4.5vw, 3.5rem);
 }
 
 .spotlight.style1.education-path .education-path-inner,
-.spotlight.style1.sports-path .sports-path-inner {
+.spotlight.style1.sports-path .sports-path-inner,
+.spotlight.style1.freetime-path .freetime-path-inner {
     max-width: none;
     width: 100%;
 }
 
 .spotlight.style1.education-path h2,
-.spotlight.style1.sports-path h2 {
+.spotlight.style1.sports-path h2,
+.spotlight.style1.freetime-path h2 {
     margin-bottom: 1.75rem;
 }
 
 .spotlight.style1.education-path .education-row,
-.spotlight.style1.sports-path .sports-row {
+.spotlight.style1.sports-path .sports-row,
+.spotlight.style1.freetime-path .freetime-row {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(1.2rem, 3vw, 2.5rem);
@@ -8318,27 +8322,32 @@ a:hover {
 }
 
 .spotlight.style1.education-path .education-row:last-child,
-.spotlight.style1.sports-path .sports-row:last-child {
+.spotlight.style1.sports-path .sports-row:last-child,
+.spotlight.style1.freetime-path .freetime-row:last-child {
     margin-bottom: 0;
 }
 
 .spotlight.style1.education-path .education-row--photo-right,
-.spotlight.style1.sports-path .sports-row--photo-right {
+.spotlight.style1.sports-path .sports-row--photo-right,
+.spotlight.style1.freetime-path .freetime-row--photo-right {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 }
 
 .spotlight.style1.education-path .education-row--photo-right .education-row-photo,
-.spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo {
+.spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo,
+.spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-photo {
     order: 2;
 }
 
 .spotlight.style1.education-path .education-row--photo-right .education-row-text,
-.spotlight.style1.sports-path .sports-row--photo-right .sports-row-text {
+.spotlight.style1.sports-path .sports-row--photo-right .sports-row-text,
+.spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-text {
     order: 1;
 }
 
 .spotlight.style1.education-path .education-row-photo,
-.spotlight.style1.sports-path .sports-row-photo {
+.spotlight.style1.sports-path .sports-row-photo,
+.spotlight.style1.freetime-path .freetime-row-photo {
     margin: 0;
     overflow: hidden;
     border-radius: 0.9rem;
@@ -8349,7 +8358,8 @@ a:hover {
 }
 
 .spotlight.style1.education-path .education-row-photo img,
-.spotlight.style1.sports-path .sports-row-photo img {
+.spotlight.style1.sports-path .sports-row-photo img,
+.spotlight.style1.freetime-path .freetime-row-photo img {
     width: 100%;
     height: auto;
     object-fit: contain;
@@ -8358,7 +8368,8 @@ a:hover {
 }
 
 .spotlight.style1.education-path .education-institution,
-.spotlight.style1.sports-path .sports-title {
+.spotlight.style1.sports-path .sports-title,
+.spotlight.style1.freetime-path .freetime-title {
     font-size: 1.08rem;
     line-height: 1.35;
     margin: 0 0 0.15rem;
@@ -8375,7 +8386,8 @@ a:hover {
     margin: 0 0 0.8rem;
 }
 
-.spotlight.style1.sports-path .sports-title {
+.spotlight.style1.sports-path .sports-title,
+.spotlight.style1.freetime-path .freetime-title {
     margin-bottom: 0.8rem;
 }
 
@@ -8634,7 +8646,8 @@ a:hover {
     }
 
     .spotlight.style1.education-path,
-    .spotlight.style1.sports-path {
+    .spotlight.style1.sports-path,
+    .spotlight.style1.freetime-path {
         width: calc(100% - 1.5rem);
         padding: 1.35rem 0 1.6rem;
     }
@@ -8642,7 +8655,9 @@ a:hover {
     .spotlight.style1.education-path h2,
     .spotlight.style1.education-path .education-row-text,
     .spotlight.style1.sports-path h2,
-    .spotlight.style1.sports-path .sports-row-text {
+    .spotlight.style1.sports-path .sports-row-text,
+    .spotlight.style1.freetime-path h2,
+    .spotlight.style1.freetime-path .freetime-row-text {
         padding-left: 1.2rem;
         padding-right: 1.2rem;
     }
@@ -8650,7 +8665,9 @@ a:hover {
     .spotlight.style1.education-path .education-row,
     .spotlight.style1.education-path .education-row--photo-right,
     .spotlight.style1.sports-path .sports-row,
-    .spotlight.style1.sports-path .sports-row--photo-right {
+    .spotlight.style1.sports-path .sports-row--photo-right,
+    .spotlight.style1.freetime-path .freetime-row,
+    .spotlight.style1.freetime-path .freetime-row--photo-right {
         grid-template-columns: 1fr;
         gap: 0;
         margin-bottom: 1.5rem;
@@ -8659,12 +8676,15 @@ a:hover {
     .spotlight.style1.education-path .education-row--photo-right .education-row-photo,
     .spotlight.style1.education-path .education-row--photo-right .education-row-text,
     .spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo,
-    .spotlight.style1.sports-path .sports-row--photo-right .sports-row-text {
+    .spotlight.style1.sports-path .sports-row--photo-right .sports-row-text,
+    .spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-photo,
+    .spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-text {
         order: initial;
     }
 
     .spotlight.style1.education-path .education-row-photo,
-    .spotlight.style1.sports-path .sports-row-photo {
+    .spotlight.style1.sports-path .sports-row-photo,
+    .spotlight.style1.freetime-path .freetime-row-photo {
         aspect-ratio: auto;
         height: auto;
         max-height: none;
@@ -8675,7 +8695,8 @@ a:hover {
     }
 
     .spotlight.style1.education-path .education-row-photo img,
-    .spotlight.style1.sports-path .sports-row-photo img {
+    .spotlight.style1.sports-path .sports-row-photo img,
+    .spotlight.style1.freetime-path .freetime-row-photo img {
         width: 100%;
         height: auto;
         object-fit: contain;
@@ -8683,7 +8704,8 @@ a:hover {
     }
 
     .spotlight.style1.education-path .education-row-text,
-    .spotlight.style1.sports-path .sports-row-text {
+    .spotlight.style1.sports-path .sports-row-text,
+    .spotlight.style1.freetime-path .freetime-row-text {
         padding-top: 1.1rem;
     }
 
@@ -8708,7 +8730,7 @@ a:hover {
     }
 
     #first .image img {
-        object-position: 40% 20%;
+        object-position: center 40%;
     }
 
     .spotlight.style1 .image img[src*="Acerta"] {
