@@ -8374,9 +8374,7 @@ a:hover {
     display: block;
 }
 
-.spotlight.style1.education-path .education-institution,
-.spotlight.style1.sports-path .sports-title,
-.spotlight.style1.freetime-path .freetime-title {
+.spotlight.style1.education-path .education-institution {
     font-size: 1.08rem;
     line-height: 1.35;
     margin: 0 0 0.15rem;
@@ -8389,13 +8387,16 @@ a:hover {
 
 .spotlight.style1.education-path .education-subheading {
     font-size: 0.92rem;
+    font-style: italic;
     line-height: 1.4;
-    margin: 0 0 0.8rem;
+    margin: 0 0 1.15rem;
 }
 
 .spotlight.style1.sports-path .sports-title,
 .spotlight.style1.freetime-path .freetime-title {
-    margin-bottom: 0.8rem;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    margin: 0 0 1.15rem;
 }
 
 .spotlight.style1 .image img[src*="Acerta"] {
