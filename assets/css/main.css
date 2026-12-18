@@ -8305,19 +8305,13 @@ a:hover {
     width: 100%;
 }
 
-.spotlight.style1.education-path h2,
-.spotlight.style1.sports-path h2,
-.spotlight.style1.freetime-path h2 {
-    margin-bottom: 1.75rem;
-}
-
 .spotlight.style1.education-path .education-row,
 .spotlight.style1.sports-path .sports-row,
 .spotlight.style1.freetime-path .freetime-row {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(1.2rem, 3vw, 2.5rem);
-    align-items: center;
+    align-items: start;
     margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
 }
 
@@ -8340,9 +8334,22 @@ a:hover {
 }
 
 .spotlight.style1.education-path .education-row--photo-right .education-row-text,
+.spotlight.style1.education-path .education-row--photo-right .education-row-copy,
 .spotlight.style1.sports-path .sports-row--photo-right .sports-row-text,
-.spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-text {
+.spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-text,
+.spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-copy {
     order: 1;
+}
+
+/* Section heading + first subsection share one text column (like Professional Life) */
+.spotlight.style1.education-path .education-row-copy,
+.spotlight.style1.freetime-path .freetime-row-copy {
+    min-width: 0;
+}
+
+.spotlight.style1.education-path .education-row-copy > h2,
+.spotlight.style1.freetime-path .freetime-row-copy > h2 {
+    margin: 0 0 1.2rem;
 }
 
 .spotlight.style1.education-path .education-row-photo,
@@ -8645,41 +8652,107 @@ a:hover {
         width: calc(100% - 1.5rem);
     }
 
+    /* Professional Life: title above image, body text below (desktop unchanged) */
+    #first.spotlight.style1,
+    #first.spotlight.style1.orient-right {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "heading"
+            "photo"
+            "body";
+        flex-direction: unset;
+    }
+
+    #first .content {
+        display: contents;
+    }
+
+    #first .content > h2 {
+        grid-area: heading;
+        margin: 0;
+        padding: 1.35rem 1.2rem 0.85rem;
+    }
+
+    #first .image {
+        grid-area: photo;
+        border-radius: 0;
+    }
+
+    #first .content-body {
+        grid-area: body;
+        padding: 1.1rem 1.2rem 1.6rem;
+    }
+
     .spotlight.style1.education-path,
     .spotlight.style1.sports-path,
     .spotlight.style1.freetime-path {
+        display: block;
+        flex-direction: unset;
         width: calc(100% - 1.5rem);
         padding: 1.35rem 0 1.6rem;
     }
 
-    .spotlight.style1.education-path h2,
-    .spotlight.style1.education-path .education-row-text,
-    .spotlight.style1.sports-path h2,
-    .spotlight.style1.sports-path .sports-row-text,
-    .spotlight.style1.freetime-path h2,
-    .spotlight.style1.freetime-path .freetime-row-text {
-        padding-left: 1.2rem;
-        padding-right: 1.2rem;
-    }
-
     .spotlight.style1.education-path .education-row,
     .spotlight.style1.education-path .education-row--photo-right,
+    .spotlight.style1.education-path .education-row--has-heading,
+    .spotlight.style1.education-path .education-row--has-heading.education-row--photo-right,
     .spotlight.style1.sports-path .sports-row,
     .spotlight.style1.sports-path .sports-row--photo-right,
     .spotlight.style1.freetime-path .freetime-row,
-    .spotlight.style1.freetime-path .freetime-row--photo-right {
+    .spotlight.style1.freetime-path .freetime-row--photo-right,
+    .spotlight.style1.freetime-path .freetime-row--has-heading,
+    .spotlight.style1.freetime-path .freetime-row--has-heading.freetime-row--photo-right {
+        display: grid;
         grid-template-columns: 1fr;
+        grid-template-areas: none;
         gap: 0;
         margin-bottom: 1.5rem;
+        width: 100%;
     }
 
     .spotlight.style1.education-path .education-row--photo-right .education-row-photo,
     .spotlight.style1.education-path .education-row--photo-right .education-row-text,
+    .spotlight.style1.education-path .education-row--photo-right .education-row-copy,
     .spotlight.style1.sports-path .sports-row--photo-right .sports-row-photo,
     .spotlight.style1.sports-path .sports-row--photo-right .sports-row-text,
     .spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-photo,
-    .spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-text {
+    .spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-text,
+    .spotlight.style1.freetime-path .freetime-row--photo-right .freetime-row-copy {
         order: initial;
+    }
+
+    /* Section heading above the first image — same left edge as Professional Life */
+    .spotlight.style1.education-path .education-row--has-heading,
+    .spotlight.style1.freetime-path .freetime-row--has-heading {
+        grid-template-areas:
+            "heading"
+            "photo"
+            "body";
+    }
+
+    .spotlight.style1.education-path .education-row--has-heading .education-row-copy,
+    .spotlight.style1.freetime-path .freetime-row--has-heading .freetime-row-copy {
+        display: contents;
+    }
+
+    .spotlight.style1.education-path .education-row--has-heading .education-row-copy > h2,
+    .spotlight.style1.freetime-path .freetime-row--has-heading .freetime-row-copy > h2 {
+        grid-area: heading;
+        margin: 0;
+        padding: 0 1.2rem 0.85rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .spotlight.style1.education-path .education-row--has-heading .education-row-photo,
+    .spotlight.style1.freetime-path .freetime-row--has-heading .freetime-row-photo {
+        grid-area: photo;
+    }
+
+    .spotlight.style1.education-path .education-row--has-heading .education-row-text,
+    .spotlight.style1.freetime-path .freetime-row--has-heading .freetime-row-text {
+        grid-area: body;
     }
 
     .spotlight.style1.education-path .education-row-photo,
@@ -8704,8 +8777,18 @@ a:hover {
     }
 
     .spotlight.style1.education-path .education-row-text,
+    .spotlight.style1.education-path .education-row-copy,
     .spotlight.style1.sports-path .sports-row-text,
-    .spotlight.style1.freetime-path .freetime-row-text {
+    .spotlight.style1.freetime-path .freetime-row-text,
+    .spotlight.style1.freetime-path .freetime-row-copy {
+        width: 100%;
+        max-width: none;
+        padding: 1.1rem 1.2rem 0;
+        box-sizing: border-box;
+    }
+
+    .spotlight.style1.education-path .education-row--has-heading .education-row-text,
+    .spotlight.style1.freetime-path .freetime-row--has-heading .freetime-row-text {
         padding-top: 1.1rem;
     }
 
