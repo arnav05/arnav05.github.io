@@ -8476,7 +8476,7 @@ a:hover {
 
 .spotlight.style1 b,
 .spotlight.style1 strong {
-    background: rgba(127, 224, 209, 0.38);
+    background: #d7f1ed;
     border-radius: 0.22em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
@@ -8675,10 +8675,10 @@ a:hover {
 }
 
 .spotlight.style1.skills-panel .skills-tags li {
-    background: #f3f7f8;
-    border: 1px solid rgba(20, 42, 59, 0.08);
+    background: #d7f1ed;
+    border: 1px solid rgba(8, 126, 120, 0.16);
     border-radius: 999px;
-    color: #1d3445;
+    color: #0f4f4c;
     font-size: 0.92rem;
     font-weight: 600;
     line-height: 1.2;
