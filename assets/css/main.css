@@ -8476,8 +8476,13 @@ a:hover {
 
 .spotlight.style1 b,
 .spotlight.style1 strong {
-    color: #1d3445;
-    font-weight: 650;
+    background: rgba(127, 224, 209, 0.38);
+    border-radius: 0.22em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: #4b5c68;
+    font-weight: inherit;
+    padding: 0.04em 0.18em;
 }
 
 .spotlight.style1 table {
