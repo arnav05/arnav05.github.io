@@ -8717,6 +8717,22 @@ a:hover {
     transform: scale(1.04);
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .gallery-section .gallery.style2 > .inner {
+        cursor: grab;
+    }
+
+    .gallery-section .gallery.style2 > .inner.is-dragging {
+        cursor: grabbing;
+        user-select: none;
+    }
+
+    .gallery-section .gallery.style2 img {
+        -webkit-user-drag: none;
+        user-select: none;
+    }
+}
+
 .wrapper.style1.align-center {
     background: #102638;
     color: #d6e1e5;
